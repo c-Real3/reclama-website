@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>RecLama</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="animation-page" aria-label="Animacja RecLama">
+    <video
+      id="reclama-video"
+      class="animation-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-label="Animacja RecLama"
+    ></video>
+  </main>
+
+  <script>
+    const video = document.getElementById("reclama-video");
+
+    const videos = {
+      mobile: "assets/reclama-mobile.mp4",
+      desktop: "assets/reclama-desktop.mp4"
+    };
+
+    const mobileBreakpoint = window.matchMedia("(max-width: 767px)");
+
+    function setVideoSource() {
+      const selectedVersion = mobileBreakpoint.matches ? "mobile" : "desktop";
+
+      if (video.dataset.version === selectedVersion) {
+        return;
+      }
+
+      video.dataset.version = selectedVersion;
+      video.innerHTML = "";
+
+      const source = document.createElement("source");
+      source.src = videos[selectedVersion];
+      source.type = "video/mp4";
+
+      video.appendChild(source);
+      video.load();
+
+      video.play().catch(() => {
+        // Autoplay może zostać zablokowany w nietypowych ustawieniach przeglądarki.
+      });
+    }
+
+    setVideoSource();
+
+    if (mobileBreakpoint.addEventListener) {
+      mobileBreakpoint.addEventListener("change", setVideoSource);
+    } else {
+      mobileBreakpoint.addListener(setVideoSource);
+    }
+  </script>
+
+</body>
+</html>
